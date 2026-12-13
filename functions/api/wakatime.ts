@@ -1,5 +1,5 @@
 interface Env {
-  WAKATIME_API_KEY: string
+  WAKATIME_ACCESS_TOKEN: string
 }
 
 interface SummaryEntry {
@@ -41,10 +41,10 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   const cached = await cache.match(cacheKey)
   if (cached) return cached
 
-  const apiKey = context.env.WAKATIME_API_KEY
-  if (!apiKey) {
+  const accessToken = context.env.WAKATIME_ACCESS_TOKEN
+  if (!accessToken) {
     return Response.json(
-      { error: "WAKATIME_API_KEY not configured" },
+      { error: "WAKATIME_ACCESS_TOKEN not configured" },
       { status: 500 },
     )
   }
@@ -62,7 +62,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   const [summariesResponse, languagesResponse] = await Promise.all([
     fetch(summariesUrl, {
       headers: {
-        Authorization: `Basic ${btoa(apiKey)}`,
+        Authorization: `Bearer ${accessToken}`,
         Accept: "application/json",
       },
     }),
