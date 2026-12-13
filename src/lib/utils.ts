@@ -11,6 +11,9 @@ export const isSubpost = (id: string) => id.includes("/")
 
 export const subpostSlug = (id: string) => id.split("/")[1]
 
+// "#" starts a URL fragment, so "C#" would link to /tags/C.
+export const tagSlug = (tag: string) => tag.replaceAll("#", "Sharp")
+
 export const normalizePath = (pathname: string) => {
   try {
     return decodeURIComponent(pathname).replace(/\/+$/, "")

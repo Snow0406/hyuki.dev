@@ -6,7 +6,7 @@ import SeriesReader from "@/components/SeriesReader.astro"
 import TableOfContents from "@/components/TableOfContents.astro"
 import Layout from "@/layouts/Layout.astro"
 import { getPosts, getSubposts, pageTitle } from "@/lib/content"
-import { formatDate, isSubpost, subpostSlug } from "@/lib/utils"
+import { formatDate, isSubpost, subpostSlug, tagSlug } from "@/lib/utils"
 import { Image } from "astro:assets"
 import { getEntries, render, type CollectionEntry } from "astro:content"
 
@@ -106,7 +106,7 @@ if (isSubpost(post.id)) {
             {entry.data.tags && (
               <post-tags>
                 {entry.data.tags.map((tag) => (
-                  <a href={`/tags/${tag}`}>#{tag}</a>
+                  <a href={`/tags/${tagSlug(tag)}`}>#{tag}</a>
                 ))}
               </post-tags>
             )}

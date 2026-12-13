@@ -2,6 +2,7 @@
 import MetaPage from "@/components/MetaPage.astro"
 import Layout from "@/layouts/Layout.astro"
 import { getTags } from "@/lib/content"
+import { tagSlug } from "@/lib/utils"
 
 const tags = await getTags()
 ---
@@ -11,7 +12,7 @@ const tags = await getTags()
   <ul>
     {[...tags].map(([tag, { posts, projects }]) => (
         <li>
-          <a href={`/tags/${tag}`}
+          <a href={`/tags/${tagSlug(tag)}`}
             >#{tag}<tag-count>{posts.length + projects.length}</tag-count></a
           >
         </li>

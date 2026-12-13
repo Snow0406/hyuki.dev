@@ -6,7 +6,7 @@ import MetaPage from "@/components/MetaPage.astro"
 import ScrollToTop from "@/components/ScrollToTop.astro"
 import TableOfContents from "@/components/TableOfContents.astro"
 import Layout from "@/layouts/Layout.astro"
-import { formatDate } from "@/lib/utils"
+import { formatDate, tagSlug } from "@/lib/utils"
 import { Image } from "astro:assets"
 import { getCollection, render, type CollectionEntry } from "astro:content"
 
@@ -102,7 +102,7 @@ const crumbs = [
             <div>
               <dt>Stack</dt>
               <dd class="project-stack">
-                {tags.map((tag) => <a href={`/tags/${tag}`}>{tag}</a>)}
+                {tags.map((tag) => <a href={`/tags/${tagSlug(tag)}`}>{tag}</a>)}
               </dd>
             </div>
           )}

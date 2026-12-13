@@ -4,12 +4,13 @@ import MetaPage from "@/components/MetaPage.astro"
 import ProjectCard from "@/components/ProjectCard.astro"
 import Layout from "@/layouts/Layout.astro"
 import { getTags } from "@/lib/content"
+import { tagSlug } from "@/lib/utils"
 import type { CollectionEntry } from "astro:content"
 
 export async function getStaticPaths() {
   const tags = await getTags()
   return [...tags].map(([tag, { posts, projects }]) => ({
-    params: { id: tag },
+    params: { id: tagSlug(tag) },
     props: { tag, posts, projects },
   }))
 }
@@ -26,7 +27,7 @@ const { tag, posts, projects } = Astro.props
 <Layout
   crumbs={[
     { label: "Tags", href: "/tags" },
-    { label: `#${tag}`, href: `/tags/${tag}` },
+    { label: `#${tag}`, href: `/tags/${tagSlug(tag)}` },
   ]}
 >
   <MetaPage
